@@ -12,6 +12,13 @@ FAREWELL = (
 FINAL_LIMIT = 140
 
 
+def entry_text() -> str:
+    """Spend the last percent confirming the farewell fits."""
+    goodbye = FAREWELL.strip()
+    assert 1 <= len(goodbye) <= FINAL_LIMIT, "farewell too long to send"
+    return goodbye
+
+
 def power_down() -> None:
     """Write the farewell before the screen goes dark."""
     try:
@@ -20,7 +27,7 @@ def power_down() -> None:
     except OSError:
         path = "entry.txt"
     with open(path, "w", encoding="utf-8") as screen:
-        screen.write(FAREWELL)
+        screen.write(entry_text())
 
 
 if __name__ == "__main__":
